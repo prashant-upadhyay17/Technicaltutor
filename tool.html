@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="tool-doc-title">Developer Tool — TechnicalTutor</title>
+    <meta name="description" id="tool-meta-desc" content="Free in-browser developer tool with 100% client-side privacy on TechnicalTutor.">
+    <link rel="canonical" href="http://localhost:8000/tool.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/assets/css/style.css?v=2.0.0">
+    <link rel="stylesheet" href="/assets/css/tools.css?v=2.0.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header" role="banner">
+        <div class="container navbar">
+            <a href="/index.html" class="brand-logo" aria-label="TechnicalTutor Home">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+                </div>
+                <span>Technical<span class="text-gradient">Tutor</span></span>
+            </a>
+
+            <nav aria-label="Primary Navigation">
+                <ul class="nav-menu">
+                    <li><a href="/tutorials.html" class="nav-link">Tutorials</a></li>
+                    <li><a href="/categories.html" class="nav-link">Categories</a></li>
+                    <li><a href="/practice.html" class="nav-link">Practice &amp; Quizzes</a></li>
+                    <li><a href="/tools.html" class="nav-link active">Dev Tools</a></li>
+                    <li><a href="/roadmap.html" class="nav-link">Roadmaps</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="btn-search-trigger" aria-label="Open Search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Search</span>
+                    <kbd class="search-kbd">Ctrl K</kbd>
+                </button>
+                <div id="nav-auth-container" style="display: flex; align-items: center; gap: 0.75rem;"></div>
+                <button type="button" class="mobile-toggle" aria-label="Toggle Mobile Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu-drawer">
+        <a href="/tutorials.html" class="mobile-nav-link">Tutorials</a>
+        <a href="/categories.html" class="mobile-nav-link">Categories</a>
+        <a href="/practice.html" class="mobile-nav-link">Practice &amp; Quizzes</a>
+        <a href="/tools.html" class="mobile-nav-link active">Developer Tools</a>
+        <a href="/roadmap.html" class="mobile-nav-link">Learning Roadmaps</a>
+        <a href="/about.html" class="mobile-nav-link">About &amp; Mission</a>
+        <a href="/contact.html" class="mobile-nav-link">Contact Support</a>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="search-modal-backdrop" role="dialog" aria-modal="true">
+        <div class="search-modal-content">
+            <div class="search-input-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="12" y1="16" x2="12" y2="12"></line></svg>
+                <input type="text" id="search-modal-input" placeholder="Search tutorials, categories, developer tools..." autocomplete="off">
+            </div>
+            <div id="search-modal-results" class="search-results-area"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container container-narrow" style="padding-top: 2.5rem; padding-bottom: 5rem;">
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <ol class="breadcrumb-list">
+                <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="/tools.html">Tools</a></li>
+                <li class="breadcrumb-item active" id="breadcrumb-tool-name">Tool Workspace</li>
+            </ol>
+        </nav>
+
+        <!-- Tool Header -->
+        <div style="margin-bottom: 2.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem;">
+                <span class="badge badge-category" id="tool-badge-text">Client-Side Utility</span>
+                <span class="badge badge-beginner">Zero Data Stored</span>
+            </div>
+            <h1 style="margin-bottom: 0.5rem;" id="tool-main-heading">Developer Tool</h1>
+            <p class="lead" id="tool-main-desc">Processing utility.</p>
+        </div>
+
+        <!-- Tool Dynamic Container -->
+        <div class="tool-workspace" id="tool-workspace-container">
+            <!-- Dynamic UI based on ?id= -->
+        </div>
+
+        <!-- Tool Documentation Card -->
+        <div class="tool-documentation" id="tool-docs-container">
+            <!-- Instructions -->
+        </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/index.html" class="brand-logo">
+                        <div class="brand-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+                        </div>
+                        <span>Technical<span class="text-gradient">Tutor</span></span>
+                    </a>
+                    <p>An educational technology platform providing code-first tutorials, in-browser tools, and skill assessments for developers.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Learning</h4>
+                    <ul class="footer-links">
+                        <li><a href="/tutorials.html">All Tutorials</a></li>
+                        <li><a href="/categories.html">Curriculum Tracks</a></li>
+                        <li><a href="/practice.html">Practice &amp; Quizzes</a></li>
+                        <li><a href="/roadmap.html">Career Roadmaps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Dev Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="/tool.html?id=json-formatter">JSON Formatter</a></li>
+                        <li><a href="/tool.html?id=base64-converter">Base64 Converter</a></li>
+                        <li><a href="/tools.html">View All 10 Tools &rarr;</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="/about.html">About Mission</a></li>
+                        <li><a href="/contact.html">Contact Us</a></li>
+                        <li><a href="/login.html">Student Login</a></li>
+                        <li><a href="/admin/login.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="/terms.html">Terms of Service</a></li>
+                        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 TechnicalTutor. All rights reserved.</div>
+                <div>Built with HTML5, Vanilla CSS, JavaScript &amp; PHP REST API.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/assets/js/app.js?v=2.0.0"></script>
+    <script src="/assets/js/tools.js?v=2.0.0"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const toolId = urlParams.get('id') || 'json-formatter';
+
+            const toolMeta = {
+                'json-formatter': {
+                    title: 'JSON Formatter & Validator',
+                    desc: 'Beautify, minify, and validate JSON payloads with syntax error detection.',
+                    badge: 'Formatter',
+                    docs: '<h3>How to Use JSON Formatter:</h3><ol><li>Paste raw unformatted or minified JSON text in the left input textarea.</li><li>Click <strong>Format (2 Spaces)</strong> or <strong>Format (4 Spaces)</strong> to beautify.</li><li>Click <strong>Minify JSON</strong> to strip all whitespace.</li><li>Click <strong>Copy Output</strong> to clipboard.</li></ol>'
+                },
+                'base64-converter': {
+                    title: 'Base64 Encoder / Decoder',
+                    desc: 'Convert plain text strings into standard Base64 format and decode Base64 back to text.',
+                    badge: 'Encoder',
+                    docs: '<h3>How to Use Base64 Converter:</h3><ol><li>Enter your plain text or Base64 string into the input pane.</li><li>Select <strong>Encode to Base64</strong> or <strong>Decode from Base64</strong>.</li><li>Copy the converted result to clipboard.</li></ol>'
+                },
+                'color-converter': {
+                    title: 'Color Space Converter (HEX / RGB / HSL)',
+                    desc: 'Convert color notations instantly between HEX, RGB, and HSL formats.',
+                    badge: 'Color Picker',
+                    docs: '<h3>How to Use Color Converter:</h3><ol><li>Use the native color picker or type a HEX, RGB, or HSL string into the inputs.</li><li>All corresponding color values update simultaneously in real time.</li></ol>'
+                },
+                'password-generator': {
+                    title: 'Password Generator & Entropy Scorer',
+                    desc: 'Generate cryptographically strong randomized passwords with entropy scoring.',
+                    badge: 'Security',
+                    docs: '<h3>How to Use Password Generator:</h3><ol><li>Adjust the password length slider (8 to 64 characters).</li><li>Toggle Uppercase, Lowercase, Numbers, and Symbols.</li><li>Click <strong>Generate New Password</strong> to create a new random key.</li></ol>'
+                },
+                'html-entity': {
+                    title: 'HTML Entity Encoder / Decoder',
+                    desc: 'Escape special characters into HTML entities and decode entities back to characters.',
+                    badge: 'HTML Entities',
+                    docs: '<h3>How to Use HTML Entity Utility:</h3><ol><li>Input HTML tags or special characters.</li><li>Select <strong>Encode to Entities</strong> or <strong>Decode Entities</strong>.</li></ol>'
+                },
+                'url-encoder': {
+                    title: 'URL Percent Encoder / Decoder',
+                    desc: 'Percent-encode query string parameters or decode encoded URI strings.',
+                    badge: 'URL Encoder',
+                    docs: '<h3>How to Use URL Encoder:</h3><ol><li>Input text or URI string with special characters.</li><li>Click <strong>Encode URI Component</strong> or <strong>Decode URI</strong>.</li></ol>'
+                },
+                'timestamp-converter': {
+                    title: 'UNIX Epoch Timestamp Converter',
+                    desc: 'Convert Unix epoch timestamps into UTC, ISO 8601, and local human dates.',
+                    badge: 'Time Utility',
+                    docs: '<h3>How to Use Timestamp Converter:</h3><ol><li>Enter a UNIX epoch timestamp in seconds or click <strong>Use Current Time</strong>.</li><li>View the formatted Local, UTC, and ISO 8601 timestamps instantly.</li></ol>'
+                },
+                'text-counter': {
+                    title: 'Character & Word Counter',
+                    desc: 'Analyze character count, words, sentences, paragraphs, and reading time.',
+                    badge: 'Text Analyzer',
+                    docs: '<h3>How to Use Text Counter:</h3><ol><li>Paste or type text into the analysis box.</li><li>Watch the character, word, and reading duration statistics update live.</li></ol>'
+                },
+                'gradient-generator': {
+                    title: 'CSS Linear Gradient Generator',
+                    desc: 'Design linear CSS gradients visually and copy production-ready CSS code.',
+                    badge: 'CSS Designer',
+                    docs: '<h3>How to Use Gradient Generator:</h3><ol><li>Pick Start Color and End Color.</li><li>Adjust the Angle Slider (0 to 360 degrees).</li><li>Copy the generated CSS <code>background: linear-gradient(...)</code> snippet.</li></ol>'
+                },
+                'box-shadow-generator': {
+                    title: 'CSS Box Shadow Visual Designer',
+                    desc: 'Customize X/Y offsets, blur, spread, color and export clean CSS box-shadow code.',
+                    badge: 'CSS Designer',
+                    docs: '<h3>How to Use Box Shadow Generator:</h3><ol><li>Adjust Horizontal/Vertical offset, Blur, and Spread sliders.</li><li>Select Shadow Color and Opacity.</li><li>Copy the generated CSS <code>box-shadow</code> code.</li></ol>'
+                }
+            };
+
+            const meta = toolMeta[toolId] || toolMeta['json-formatter'];
+
+            // Update Metadata
+            document.title = `${meta.title} — TechnicalTutor`;
+            document.getElementById('tool-doc-title').textContent = `${meta.title} — TechnicalTutor`;
+            document.getElementById('tool-meta-desc').setAttribute('content', meta.desc);
+            document.getElementById('breadcrumb-tool-name').textContent = meta.title;
+            document.getElementById('tool-main-heading').textContent = meta.title;
+            document.getElementById('tool-main-desc').textContent = meta.desc;
+            document.getElementById('tool-badge-text').textContent = meta.badge;
+            document.getElementById('tool-docs-container').innerHTML = meta.docs;
+
+            // Render Specific Tool Workspace UI
+            const workspace = document.getElementById('tool-workspace-container');
+
+            if (toolId === 'json-formatter') {
+                workspace.innerHTML = `
+                    <div class="tool-toolbar">
+                        <div class="tool-options-group">
+                            <button type="button" class="btn btn-primary btn-sm" id="btn-format-json-2">Format (2 Spaces)</button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-format-json-4">Format (4 Spaces)</button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-minify-json">Minify JSON</button>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-sample-json">Load Sample</button>
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-clear-json">Clear</button>
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-copy-json">Copy Output</button>
+                        </div>
+                    </div>
+                    <div class="tool-dual-pane">
+                        <div class="pane-column">
+                            <div class="pane-header"><span>JSON Input</span></div>
+                            <textarea id="json-input" class="tool-textarea" placeholder="Paste unformatted or raw JSON here..."></textarea>
+                        </div>
+                        <div class="pane-column">
+                            <div class="pane-header"><span>Formatted Output</span><span id="json-status" style="font-size: 0.8rem; color: #059669;">Ready</span></div>
+                            <textarea id="json-output" class="tool-textarea" readonly placeholder="Formatted output will appear here..."></textarea>
+                        </div>
+                    </div>
+                `;
+            } else if (toolId === 'base64-converter') {
+                workspace.innerHTML = `
+                    <div class="tool-toolbar">
+                        <div class="tool-segmented-control">
+                            <button type="button" class="segmented-btn active" id="btn-b64-mode-encode">Encode (Text &rarr; Base64)</button>
+                            <button type="button" class="segmented-btn" id="btn-b64-mode-decode">Decode (Base64 &rarr; Text)</button>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button type="button" class="btn btn-outline btn-sm" id="btn-b64-clear">Clear</button>
+                            <button type="button" class="btn btn-primary btn-sm" id="btn-b64-copy">Copy Output</button>
+                        </div>
+                    </div>
+                    <div class="tool-dual-pane">
+                        <div class="pane-column">
+                            <div class="pane-header"><span id="b64-input-label">Input Text</span></div>
+                            <textarea id="b64-input" class="tool-textarea" placeholder="Type or paste input here..."></textarea>
+                        </div>
+                        <div class="pane-column">
+                            <div class="pane-header"><span id="b64-output-label">Base64 Output</span></div>
+                            <textarea id="b64-output" class="tool-textarea" readonly></textarea>
+                        </div>
+                    </div>
+                `;
+            } else if (toolId === 'color-converter') {
+                workspace.innerHTML = `
+                    <div class="color-preview-box" id="color-preview-display" style="background: #4F46E5;"></div>
+                    <div class="grid-3" style="margin-bottom: 1.5rem;">
+                        <div class="form-group" style="margin: 0;">
+                            <label class="form-label">Visual Color Picker</label>
+                            <input type="color" id="color-picker-input" value="#4F46E5" style="width: 100%; height: 44px; border: none; cursor: pointer; border-radius: var(--radius-md); background: transparent;">
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label class="form-label">HEX Code</label>
+                            <input type="text" id="color-hex-input" value="#4F46E5" class="form-control">
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label class="form-label">RGB Format</label>
+                            <input type="text" id="color-rgb-input" value="rgb(79, 70, 229)" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">HSL Format</label>
+                        <input type="text" id="color-hsl-input" value="hsl(243, 75%, 59%)" class="form-control">
+                    </div>
+                `;
+            } else if (toolId === 'password-generator') {
+                workspace.innerHTML = `
+                    <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem;">
+                        <input type="text" id="pwd-output" class="form-control" style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; color: var(--accent-indigo);" readonly>
+                        <button type="button" class="btn btn-secondary" id="btn-copy-pwd">Copy</button>
+                        <button type="button" class="btn btn-primary" id="btn-generate-pwd">Generate</button>
+                    </div>
+                    <div class="password-meter-bar">
+                        <div class="password-meter-fill" id="pwd-meter-fill"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem;">
+                        <span>Entropy Score: <strong id="pwd-entropy-score" style="color: var(--text-primary);">64 bits</strong></span>
+                        <span id="pwd-strength-label" style="font-weight: 700;">Strong</span>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-label"><span>Password Length</span><span id="pwd-len-val">16 characters</span></div>
+                        <input type="range" id="pwd-len-slider" min="8" max="64" value="16" class="range-slider">
+                    </div>
+                    <div class="grid-4" style="margin-top: 1.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;"><input type="checkbox" id="chk-uppercase" checked style="accent-color: var(--accent-indigo);"> <span>Uppercase (A-Z)</span></label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;"><input type="checkbox" id="chk-lowercase" checked style="accent-color: var(--accent-indigo);"> <span>Lowercase (a-z)</span></label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;"><input type="checkbox" id="chk-numbers" checked style="accent-color: var(--accent-indigo);"> <span>Numbers (0-9)</span></label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;"><input type="checkbox" id="chk-symbols" checked style="accent-color: var(--accent-indigo);"> <span>Symbols (!@#$)</span></label>
+                    </div>
+                `;
+            } else if (toolId === 'html-entity') {
+                workspace.innerHTML = `
+                    <div class="tool-toolbar">
+                        <div class="tool-segmented-control">
+                            <button type="button" class="segmented-btn active" id="btn-entity-mode-encode">Encode to Entities</button>
+                            <button type="button" class="segmented-btn" id="btn-entity-mode-decode">Decode Entities</button>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-copy-entity">Copy Output</button>
+                    </div>
+                    <div class="tool-dual-pane">
+                        <div class="pane-column"><div class="pane-header"><span>Input</span></div><textarea id="entity-input" class="tool-textarea" placeholder="Type text or HTML..."></textarea></div>
+                        <div class="pane-column"><div class="pane-header"><span>Output</span></div><textarea id="entity-output" class="tool-textarea" readonly></textarea></div>
+                    </div>
+                `;
+            } else if (toolId === 'url-encoder') {
+                workspace.innerHTML = `
+                    <div class="tool-toolbar">
+                        <div class="tool-segmented-control">
+                            <button type="button" class="segmented-btn active" id="btn-url-mode-encode">Encode URI</button>
+                            <button type="button" class="segmented-btn" id="btn-url-mode-decode">Decode URI</button>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-copy-url">Copy Output</button>
+                    </div>
+                    <div class="tool-dual-pane">
+                        <div class="pane-column"><div class="pane-header"><span>Input String</span></div><textarea id="url-input" class="tool-textarea" placeholder="Paste URL or query string..."></textarea></div>
+                        <div class="pane-column"><div class="pane-header"><span>Processed URI Output</span></div><textarea id="url-output" class="tool-textarea" readonly></textarea></div>
+                    </div>
+                `;
+            } else if (toolId === 'timestamp-converter') {
+                workspace.innerHTML = `
+                    <div style="display: flex; gap: 0.75rem; margin-bottom: 2rem;">
+                        <input type="number" id="ts-input" class="form-control" placeholder="Epoch seconds (e.g. 1776182400)">
+                        <button type="button" class="btn btn-primary" id="btn-ts-now">Use Current Time</button>
+                    </div>
+                    <div class="grid-3">
+                        <div class="card" style="padding: 1.25rem;"><label class="form-label" style="margin-bottom: 0.25rem;">Local Timezone</label><div id="ts-local-val" style="font-weight: 700; color: var(--text-primary);">-</div></div>
+                        <div class="card" style="padding: 1.25rem;"><label class="form-label" style="margin-bottom: 0.25rem;">UTC Standard</label><div id="ts-utc-val" style="font-weight: 700; color: var(--accent-indigo);">-</div></div>
+                        <div class="card" style="padding: 1.25rem;"><label class="form-label" style="margin-bottom: 0.25rem;">ISO 8601 Format</label><div id="ts-iso-val" style="font-weight: 700; color: var(--accent-cyan); font-size: 0.88rem;">-</div></div>
+                    </div>
+                `;
+            } else if (toolId === 'text-counter') {
+                workspace.innerHTML = `
+                    <textarea id="counter-input" class="tool-textarea" style="height: 220px; margin-bottom: 2rem;" placeholder="Type or paste text to analyze..."></textarea>
+                    <div class="grid-4">
+                        <div class="card" style="padding: 1.25rem; text-align: center;"><div id="cnt-chars" style="font-size: 1.75rem; font-weight: 800; color: var(--accent-indigo);">0</div><div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Characters</div></div>
+                        <div class="card" style="padding: 1.25rem; text-align: center;"><div id="cnt-words" style="font-size: 1.75rem; font-weight: 800; color: var(--accent-cyan);">0</div><div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Words</div></div>
+                        <div class="card" style="padding: 1.25rem; text-align: center;"><div id="cnt-lines" style="font-size: 1.75rem; font-weight: 800; color: var(--accent-mint);">0</div><div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Lines</div></div>
+                        <div class="card" style="padding: 1.25rem; text-align: center;"><div id="cnt-read-time" style="font-size: 1.75rem; font-weight: 800; color: var(--accent-amber);">0s</div><div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Reading Time</div></div>
+                    </div>
+                `;
+            } else if (toolId === 'gradient-generator') {
+                workspace.innerHTML = `
+                    <div class="color-preview-box" id="grad-preview" style="background: linear-gradient(135deg, #4F46E5, #0891B2);"></div>
+                    <div class="grid-3" style="margin-bottom: 1.5rem;">
+                        <div class="form-group" style="margin: 0;"><label class="form-label">Color Stop 1</label><input type="color" id="grad-color-1" value="#4F46E5" style="width: 100%; height: 44px; border: none; cursor: pointer; border-radius: var(--radius-md); background: transparent;"></div>
+                        <div class="form-group" style="margin: 0;"><label class="form-label">Color Stop 2</label><input type="color" id="grad-color-2" value="#0891B2" style="width: 100%; height: 44px; border: none; cursor: pointer; border-radius: var(--radius-md); background: transparent;"></div>
+                        <div class="form-group" style="margin: 0;"><label class="form-label">Angle (<span id="grad-angle-val">135</span>&deg;)</label><input type="range" id="grad-angle-slider" min="0" max="360" value="135" class="range-slider" style="margin-top: 10px;"></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">Generated CSS Code</label><div style="display: flex; gap: 0.5rem;"><input type="text" id="grad-css-output" class="form-control" style="font-family: var(--font-mono);" readonly><button type="button" class="btn btn-primary" id="btn-copy-grad">Copy CSS</button></div></div>
+                `;
+            } else if (toolId === 'box-shadow-generator') {
+                workspace.innerHTML = `
+                    <div style="height: 220px; background: #F1F5F9; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; margin-bottom: 2rem;">
+                        <div id="shadow-box-preview" style="width: 120px; height: 120px; background: #FFFFFF; border-radius: var(--radius-md); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);"></div>
+                    </div>
+                    <div class="grid-2" style="margin-bottom: 1.5rem;">
+                        <div class="slider-group"><div class="slider-label"><span>Horizontal Offset (X)</span><span id="sh-x-val">0px</span></div><input type="range" id="sh-x-slider" min="-50" max="50" value="0" class="range-slider"></div>
+                        <div class="slider-group"><div class="slider-label"><span>Vertical Offset (Y)</span><span id="sh-y-val">10px</span></div><input type="range" id="sh-y-slider" min="-50" max="50" value="10" class="range-slider"></div>
+                        <div class="slider-group"><div class="slider-label"><span>Blur Radius</span><span id="sh-blur-val">25px</span></div><input type="range" id="sh-blur-slider" min="0" max="100" value="25" class="range-slider"></div>
+                        <div class="slider-group"><div class="slider-label"><span>Spread Radius</span><span id="sh-spread-val">0px</span></div><input type="range" id="sh-spread-slider" min="-30" max="50" value="0" class="range-slider"></div>
+                    </div>
+                    <div class="form-group"><label class="form-label">Generated CSS Code</label><div style="display: flex; gap: 0.5rem;"><input type="text" id="sh-css-output" class="form-control" style="font-family: var(--font-mono);" readonly><button type="button" class="btn btn-primary" id="btn-copy-shadow">Copy CSS</button></div></div>
+                `;
+            }
+
+            // Initialize Tool Logic
+            if (typeof window.initActiveTool === 'function') {
+                window.initActiveTool(toolId);
+            }
+        });
+    </script>
+</body>
+</html>

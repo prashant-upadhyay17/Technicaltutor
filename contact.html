@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact TechnicalTutor — Feedback &amp; Inquiries</title>
+    <meta name="description" content="Send feedback, report tutorial issues, or get in touch with the TechnicalTutor editorial team.">
+    <link rel="canonical" href="http://localhost:8000/contact.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/assets/css/style.css?v=2.0.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header" role="banner">
+        <div class="container navbar">
+            <a href="/index.html" class="brand-logo" aria-label="TechnicalTutor Home">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+                </div>
+                <span>Technical<span class="text-gradient">Tutor</span></span>
+            </a>
+
+            <nav aria-label="Primary Navigation">
+                <ul class="nav-menu">
+                    <li><a href="/tutorials.html" class="nav-link">Tutorials</a></li>
+                    <li><a href="/categories.html" class="nav-link">Categories</a></li>
+                    <li><a href="/practice.html" class="nav-link">Practice &amp; Quizzes</a></li>
+                    <li><a href="/tools.html" class="nav-link">Dev Tools</a></li>
+                    <li><a href="/roadmap.html" class="nav-link">Roadmaps</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="btn-search-trigger" aria-label="Open Search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Search</span>
+                    <kbd class="search-kbd">Ctrl K</kbd>
+                </button>
+                <div id="nav-auth-container" style="display: flex; align-items: center; gap: 0.75rem;"></div>
+                <button type="button" class="mobile-toggle" aria-label="Toggle Mobile Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu-drawer">
+        <a href="/tutorials.html" class="mobile-nav-link">Tutorials</a>
+        <a href="/categories.html" class="mobile-nav-link">Categories</a>
+        <a href="/practice.html" class="mobile-nav-link">Practice &amp; Quizzes</a>
+        <a href="/tools.html" class="mobile-nav-link">Developer Tools</a>
+        <a href="/roadmap.html" class="mobile-nav-link">Learning Roadmaps</a>
+        <a href="/about.html" class="mobile-nav-link">About &amp; Mission</a>
+        <a href="/contact.html" class="mobile-nav-link active">Contact Support</a>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="search-modal-backdrop" role="dialog" aria-modal="true">
+        <div class="search-modal-content">
+            <div class="search-input-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="12" y1="16" x2="12" y2="12"></line></svg>
+                <input type="text" id="search-modal-input" placeholder="Search tutorials, categories, developer tools..." autocomplete="off">
+            </div>
+            <div id="search-modal-results" class="search-results-area"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container container-narrow" style="padding-top: 2.5rem; padding-bottom: 5rem;">
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <ol class="breadcrumb-list">
+                <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Contact</li>
+            </ol>
+        </nav>
+
+        <div style="margin-bottom: 3rem;">
+            <h1 style="margin-bottom: 0.5rem;">Get in Touch</h1>
+            <p class="lead">Have feedback, discovered a bug, or want to propose a tutorial topic? Send us a message.</p>
+        </div>
+
+        <div class="card" style="padding: 2.5rem;">
+            <form id="contact-form">
+                <div class="grid-2" style="margin-bottom: 1.25rem;">
+                    <div class="form-group" style="margin: 0;">
+                        <label for="contact-name" class="form-label">Your Name <span style="color: #BE123C;">*</span></label>
+                        <input type="text" id="contact-name" name="name" class="form-control" required placeholder="Alex Developer">
+                    </div>
+                    <div class="form-group" style="margin: 0;">
+                        <label for="contact-email" class="form-label">Email Address <span style="color: #BE123C;">*</span></label>
+                        <input type="email" id="contact-email" name="email" class="form-control" required placeholder="alex@example.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-subject" class="form-label">Subject <span style="color: #BE123C;">*</span></label>
+                    <input type="text" id="contact-subject" name="subject" class="form-control" required placeholder="Feedback regarding CSS Grid tutorial...">
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-message" class="form-label">Message <span style="color: #BE123C;">*</span></label>
+                    <textarea id="contact-message" name="message" class="form-control" rows="6" required placeholder="Write your message here (min 10 characters)..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-contact" style="width: 100%;">
+                    Send Message &rarr;
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/index.html" class="brand-logo">
+                        <div class="brand-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+                        </div>
+                        <span>Technical<span class="text-gradient">Tutor</span></span>
+                    </a>
+                    <p>An educational technology platform providing code-first tutorials, in-browser tools, and skill assessments for developers.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Learning</h4>
+                    <ul class="footer-links">
+                        <li><a href="/tutorials.html">All Tutorials</a></li>
+                        <li><a href="/categories.html">Curriculum Tracks</a></li>
+                        <li><a href="/practice.html">Practice &amp; Quizzes</a></li>
+                        <li><a href="/roadmap.html">Career Roadmaps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Dev Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="/tool.html?id=json-formatter">JSON Formatter</a></li>
+                        <li><a href="/tool.html?id=base64-converter">Base64 Converter</a></li>
+                        <li><a href="/tools.html">View All 10 Tools &rarr;</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="/about.html">About Mission</a></li>
+                        <li><a href="/contact.html">Contact Us</a></li>
+                        <li><a href="/login.html">Student Login</a></li>
+                        <li><a href="/admin/login.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="/terms.html">Terms of Service</a></li>
+                        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 TechnicalTutor. All rights reserved.</div>
+                <div>Built with HTML5, Vanilla CSS, JavaScript &amp; PHP REST API.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/assets/js/app.js?v=2.0.0"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contact-form');
+            const submitBtn = document.getElementById('btn-submit-contact');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('contact-name').value.trim();
+                const email = document.getElementById('contact-email').value.trim();
+                const subject = document.getElementById('contact-subject').value.trim();
+                const message = document.getElementById('contact-message').value.trim();
+
+                if (!name || !email || !subject || !message) {
+                    TechnicalTutor.showToast('Please complete all required fields.', 'error');
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Sending Message...';
+
+                try {
+                    const res = await fetch('/api/contact.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            name,
+                            email,
+                            subject,
+                            message,
+                            csrf_token: TechnicalTutor.csrfToken
+                        })
+                    });
+
+                    const data = await res.json();
+                    if (res.ok && data.success) {
+                        TechnicalTutor.showToast(data.message, 'success');
+                        form.reset();
+                    } else {
+                        TechnicalTutor.showToast(data.message || 'Failed to send message.', 'error');
+                    }
+                } catch (err) {
+                    TechnicalTutor.showToast('Connection error. Please try again.', 'error');
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message →';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

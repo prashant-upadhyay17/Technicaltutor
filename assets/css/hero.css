@@ -1,0 +1,417 @@
+/* ==========================================================================
+   TechnicalTutor Hero Section - Electric Aurora & Learning Terminal (Light Theme)
+   ========================================================================== */
+
+.hero-section {
+    position: relative;
+    padding: 6.5rem 0 5.5rem 0;
+    overflow: hidden;
+}
+
+/* Background Atmosphere: Aurora Gradients & Circuit Mesh */
+.hero-bg-effects {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.aurora-orb-1 {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    top: -150px;
+    left: -100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.12) 0%, rgba(124, 58, 237, 0.06) 45%, transparent 70%);
+    filter: blur(60px);
+    animation: auroraFloat1 18s ease-in-out infinite alternate;
+}
+
+.aurora-orb-2 {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    top: 50px;
+    right: -100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(8, 145, 178, 0.10) 0%, rgba(5, 150, 105, 0.05) 45%, transparent 70%);
+    filter: blur(70px);
+    animation: auroraFloat2 22s ease-in-out infinite alternate;
+}
+
+.hero-grid-mesh {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(circle at 50% 40%, black 30%, transparent 85%);
+    -webkit-mask-image: radial-gradient(circle at 50% 40%, black 30%, transparent 85%);
+}
+
+.hero-layout {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 4rem;
+}
+
+/* Left Hero Content */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.9rem;
+    background: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4338CA;
+    margin-bottom: 1.5rem;
+}
+
+.pulsing-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-indigo);
+    box-shadow: 0 0 8px rgba(79, 70, 229, 0.6);
+    animation: pulseDot 2s infinite;
+}
+
+.hero-headline {
+    font-size: clamp(2.5rem, 4.5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+}
+
+.hero-subtext {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin-bottom: 2.25rem;
+    max-width: 540px;
+}
+
+.hero-cta-group {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+}
+
+.hero-metrics-bar {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.metric-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-number {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.metric-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Right Side: Interactive Learning Console Terminal */
+.terminal-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.learning-terminal {
+    background: #0F172A;
+    border: 1px solid rgba(15, 23, 42, 0.2);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.25), 0 0 25px rgba(79, 70, 229, 0.15);
+    overflow: hidden;
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.learning-terminal:hover {
+    box-shadow: 0 24px 48px -8px rgba(15, 23, 42, 0.3), 0 0 35px rgba(8, 145, 178, 0.2);
+}
+
+.terminal-header {
+    background: #1E293B;
+    padding: 0.85rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terminal-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dot-ctrl {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-red { background: #EF4444; }
+.dot-yellow { background: #F59E0B; }
+.dot-green { background: #10B981; }
+
+.terminal-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.terminal-tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #94A3B8;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.terminal-tab-btn:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.terminal-tab-btn.active {
+    color: #38BDF8;
+    background: rgba(56, 189, 248, 0.15);
+    border-color: rgba(56, 189, 248, 0.3);
+    font-weight: 600;
+}
+
+.terminal-body {
+    padding: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    min-height: 240px;
+    background: #090E1A;
+    color: #F8FAFC;
+}
+
+.code-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+}
+
+.line-num {
+    color: #64748B;
+    user-select: none;
+    opacity: 0.7;
+    text-align: right;
+    min-width: 1.5rem;
+}
+
+.code-text {
+    flex: 1;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Syntax Highlighting Mock Classes */
+.syn-kw { color: #FB7185; font-weight: 600; }
+.syn-tag { color: #FB923C; }
+.syn-attr { color: #FACC15; }
+.syn-str { color: #34D399; }
+.syn-fn { color: #60A5FA; }
+.syn-prop { color: #38BDF8; }
+.syn-val { color: #C084FC; }
+.syn-comment { color: #64748B; font-style: italic; }
+
+.terminal-footer {
+    background: #1E293B;
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #94A3B8;
+}
+
+.terminal-status-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #34D399;
+    font-weight: 600;
+}
+
+.terminal-run-btn {
+    background: rgba(99, 102, 241, 0.25);
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    color: #A5B4FC;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.terminal-run-btn:hover {
+    background: var(--accent-indigo);
+    color: #fff;
+}
+
+/* Floating Learning Progress Overlay */
+.floating-progress-card {
+    position: absolute;
+    bottom: -25px;
+    left: -25px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.12), 0 0 16px rgba(79, 70, 229, 0.1);
+    backdrop-filter: blur(16px);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 2;
+    animation: floatProgress 6s ease-in-out infinite alternate;
+}
+
+.progress-circular-ring {
+    position: relative;
+    width: 44px;
+    height: 44px;
+}
+
+.progress-circular-ring svg {
+    transform: rotate(-90deg);
+}
+
+.progress-circle-bg {
+    fill: none;
+    stroke: #E2E8F0;
+    stroke-width: 4;
+}
+
+.progress-circle-fill {
+    fill: none;
+    stroke: var(--accent-indigo);
+    stroke-width: 4;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 25; /* 75% progress */
+    stroke-linecap: round;
+}
+
+.progress-percentage-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.progress-info-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.progress-info-title {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.progress-info-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Hero Keyframe Animations */
+@keyframes auroraFloat1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 30px) scale(1.1); }
+}
+
+@keyframes auroraFloat2 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-30px, -40px) scale(1.15); }
+}
+
+@keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+@keyframes floatProgress {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-8px); }
+}
+
+/* Responsive Hero */
+@media (max-width: 1024px) {
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+    }
+    .hero-content {
+        align-items: center;
+        text-align: center;
+    }
+    .hero-cta-group {
+        justify-content: center;
+    }
+    .hero-metrics-bar {
+        justify-content: center;
+    }
+    .floating-progress-card {
+        left: 20px;
+        bottom: -20px;
+    }
+}

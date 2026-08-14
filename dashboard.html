@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Learning Dashboard — TechnicalTutor</title>
+    <meta name="description" content="Manage your saved tutorial bookmarks, track completion status, and review assessment scores.">
+    <link rel="canonical" href="http://localhost:8000/dashboard.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/assets/css/style.css?v=2.0.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header" role="banner">
+        <div class="container navbar">
+            <a href="/index.html" class="brand-logo" aria-label="TechnicalTutor Home">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+                </div>
+                <span>Technical<span class="text-gradient">Tutor</span></span>
+            </a>
+
+            <nav aria-label="Primary Navigation">
+                <ul class="nav-menu">
+                    <li><a href="/tutorials.html" class="nav-link">Tutorials</a></li>
+                    <li><a href="/categories.html" class="nav-link">Categories</a></li>
+                    <li><a href="/practice.html" class="nav-link">Practice &amp; Quizzes</a></li>
+                    <li><a href="/tools.html" class="nav-link">Dev Tools</a></li>
+                    <li><a href="/roadmap.html" class="nav-link">Roadmaps</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="btn-search-trigger" aria-label="Open Search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Search</span>
+                    <kbd class="search-kbd">Ctrl K</kbd>
+                </button>
+                <div id="nav-auth-container" style="display: flex; align-items: center; gap: 0.75rem;"></div>
+                <button type="button" class="mobile-toggle" aria-label="Toggle Mobile Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu-drawer">
+        <a href="/tutorials.html" class="mobile-nav-link">Tutorials</a>
+        <a href="/categories.html" class="mobile-nav-link">Categories</a>
+        <a href="/practice.html" class="mobile-nav-link">Practice &amp; Quizzes</a>
+        <a href="/tools.html" class="mobile-nav-link">Developer Tools</a>
+        <a href="/roadmap.html" class="mobile-nav-link">Learning Roadmaps</a>
+        <a href="/about.html" class="mobile-nav-link">About &amp; Mission</a>
+        <a href="/contact.html" class="mobile-nav-link">Contact Support</a>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="search-modal-backdrop" role="dialog" aria-modal="true">
+        <div class="search-modal-content">
+            <div class="search-input-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="12" y1="16" x2="12" y2="12"></line></svg>
+                <input type="text" id="search-modal-input" placeholder="Search tutorials, categories, developer tools..." autocomplete="off">
+            </div>
+            <div id="search-modal-results" class="search-results-area"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container" style="padding-top: 2.5rem; padding-bottom: 5rem;">
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <ol class="breadcrumb-list">
+                <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+            </ol>
+        </nav>
+
+        <!-- Welcome Banner -->
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h1 style="margin-bottom: 0.25rem;">Hello, <span id="dash-user-name">Learner</span>!</h1>
+                <p style="color: var(--text-secondary); margin: 0;">Track your reading progress, review your saved bookmarks, and inspect quiz history.</p>
+            </div>
+            <a href="/profile.html" class="btn btn-outline btn-sm">Edit Profile &amp; Password</a>
+        </div>
+
+        <!-- Metrics Overview Bar -->
+        <div class="grid-4" style="margin-bottom: 3rem;">
+            <div class="card" style="padding: 1.5rem; text-align: center;">
+                <span style="font-size: 2rem; font-weight: 800; font-family: var(--font-heading); color: var(--accent-indigo);" id="metric-bookmarks">0</span>
+                <span style="display: block; font-size: 0.82rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-top: 0.25rem;">Saved Bookmarks</span>
+            </div>
+            <div class="card" style="padding: 1.5rem; text-align: center;">
+                <span style="font-size: 2rem; font-weight: 800; font-family: var(--font-heading); color: var(--accent-mint);" id="metric-completed">0</span>
+                <span style="display: block; font-size: 0.82rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-top: 0.25rem;">Guides Completed</span>
+            </div>
+            <div class="card" style="padding: 1.5rem; text-align: center;">
+                <span style="font-size: 2rem; font-weight: 800; font-family: var(--font-heading); color: var(--accent-cyan);" id="metric-quizzes">0</span>
+                <span style="display: block; font-size: 0.82rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-top: 0.25rem;">Quizzes Taken</span>
+            </div>
+            <div class="card" style="padding: 1.5rem; text-align: center;">
+                <span style="font-size: 2rem; font-weight: 800; font-family: var(--font-heading); color: var(--accent-amber);" id="metric-avg-score">0%</span>
+                <span style="display: block; font-size: 0.82rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-top: 0.25rem;">Average Score</span>
+            </div>
+        </div>
+
+        <!-- Dashboard Tabs -->
+        <div class="tool-segmented-control" style="margin-bottom: 2rem; max-width: 600px;">
+            <button type="button" class="segmented-btn active" id="tab-btn-bookmarks">Saved Bookmarks (<span id="tab-cnt-bm">0</span>)</button>
+            <button type="button" class="segmented-btn" id="tab-btn-completed">Completed Guides (<span id="tab-cnt-comp">0</span>)</button>
+            <button type="button" class="segmented-btn" id="tab-btn-quizzes">Quiz History (<span id="tab-cnt-quiz">0</span>)</button>
+        </div>
+
+        <!-- Tab 1: Bookmarks Container -->
+        <div id="tab-content-bookmarks">
+            <div class="grid-3" id="bookmarks-grid"></div>
+        </div>
+
+        <!-- Tab 2: Completed Guides Container -->
+        <div id="tab-content-completed" style="display: none;">
+            <div class="grid-3" id="completed-grid"></div>
+        </div>
+
+        <!-- Tab 3: Quiz History Container -->
+        <div id="tab-content-quizzes" style="display: none;">
+            <div class="card" style="padding: 1.5rem;">
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Assessment</th>
+                                <th>Category</th>
+                                <th>Score</th>
+                                <th>Percentage</th>
+                                <th>Date Taken</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="quiz-history-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/index.html" class="brand-logo">
+                        <div class="brand-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+                        </div>
+                        <span>Technical<span class="text-gradient">Tutor</span></span>
+                    </a>
+                    <p>An educational technology platform providing code-first tutorials, in-browser tools, and skill assessments for developers.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Learning</h4>
+                    <ul class="footer-links">
+                        <li><a href="/tutorials.html">All Tutorials</a></li>
+                        <li><a href="/categories.html">Curriculum Tracks</a></li>
+                        <li><a href="/practice.html">Practice &amp; Quizzes</a></li>
+                        <li><a href="/roadmap.html">Career Roadmaps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Dev Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="/tool.html?id=json-formatter">JSON Formatter</a></li>
+                        <li><a href="/tool.html?id=base64-converter">Base64 Converter</a></li>
+                        <li><a href="/tools.html">View All 10 Tools &rarr;</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="/about.html">About Mission</a></li>
+                        <li><a href="/contact.html">Contact Us</a></li>
+                        <li><a href="/login.html">Student Login</a></li>
+                        <li><a href="/admin/login.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="/terms.html">Terms of Service</a></li>
+                        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 TechnicalTutor. All rights reserved.</div>
+                <div>Built with HTML5, Vanilla CSS, JavaScript &amp; PHP REST API.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/assets/js/app.js?v=2.0.0"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const url = window.TechnicalTutor && window.TechnicalTutor.apiUrl
+                    ? window.TechnicalTutor.apiUrl('/api/dashboard.php')
+                    : '/api/dashboard.php';
+
+                const res = await fetch(url, {
+                    credentials: 'include'
+                });
+                if (res.status === 401) {
+                    window.location.href = '/login.html?redirect=/dashboard.html';
+                    return;
+                }
+
+                if (res.ok) {
+                    const data = await res.json();
+                    const user = data.user;
+                    const metrics = data.metrics;
+                    const bookmarks = data.bookmarks;
+                    const completed = data.completed;
+                    const quizHistory = data.quiz_history;
+
+                    // Set user name
+                    document.getElementById('dash-user-name').textContent = user.name;
+
+                    // Set Metrics
+                    document.getElementById('metric-bookmarks').textContent = metrics.bookmarks_count;
+                    document.getElementById('metric-completed').textContent = metrics.completed_count;
+                    document.getElementById('metric-quizzes').textContent = metrics.quizzes_count;
+                    document.getElementById('metric-avg-score').textContent = `${metrics.average_score}%`;
+
+                    // Update Tab Counts
+                    document.getElementById('tab-cnt-bm').textContent = metrics.bookmarks_count;
+                    document.getElementById('tab-cnt-comp').textContent = metrics.completed_count;
+                    document.getElementById('tab-cnt-quiz').textContent = metrics.quizzes_count;
+
+                    // Render Bookmarks
+                    const bmGrid = document.getElementById('bookmarks-grid');
+                    if (bookmarks.length > 0) {
+                        bmGrid.innerHTML = bookmarks.map(t => `
+                            <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                                <div>
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                        <span class="badge badge-category">${TechnicalTutor.escapeHtml(t.category_name)}</span>
+                                        <span class="badge ${t.difficulty === 'Beginner' ? 'badge-beginner' : (t.difficulty === 'Intermediate' ? 'badge-intermediate' : 'badge-advanced')}">${TechnicalTutor.escapeHtml(t.difficulty)}</span>
+                                    </div>
+                                    <h3 style="font-size: 1.2rem; line-height: 1.35; margin-bottom: 0.5rem;">
+                                        <a href="/tutorial.html?slug=${encodeURIComponent(t.slug)}" style="color: var(--text-primary);">${TechnicalTutor.escapeHtml(t.title)}</a>
+                                    </h3>
+                                    <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">${TechnicalTutor.escapeHtml(t.description)}</p>
+                                </div>
+                                <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted);">
+                                    <span>${t.reading_time} min read</span>
+                                    <a href="/tutorial.html?slug=${encodeURIComponent(t.slug)}" class="btn btn-outline btn-sm">Read &rarr;</a>
+                                </div>
+                            </article>
+                        `).join('');
+                    } else {
+                        bmGrid.innerHTML = '<div class="card" style="grid-column: 1 / -1; padding: 2.5rem; text-align: center; color: var(--text-secondary);">No saved bookmarks yet. Browse tutorials and click "Save Bookmark" on any guide.</div>';
+                    }
+
+                    // Render Completed Guides
+                    const compGrid = document.getElementById('completed-grid');
+                    if (completed.length > 0) {
+                        compGrid.innerHTML = completed.map(t => `
+                            <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                                <div>
+                                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                        <span class="badge badge-category">${TechnicalTutor.escapeHtml(t.category_name)}</span>
+                                        <span class="badge badge-beginner">Completed &check;</span>
+                                    </div>
+                                    <h3 style="font-size: 1.2rem; line-height: 1.35; margin-bottom: 0.5rem;">
+                                        <a href="/tutorial.html?slug=${encodeURIComponent(t.slug)}" style="color: var(--text-primary);">${TechnicalTutor.escapeHtml(t.title)}</a>
+                                    </h3>
+                                    <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">${TechnicalTutor.escapeHtml(t.description)}</p>
+                                </div>
+                                <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted);">
+                                    <span>Completed on ${t.completed_at}</span>
+                                    <a href="/tutorial.html?slug=${encodeURIComponent(t.slug)}" class="btn btn-outline btn-sm">Review &rarr;</a>
+                                </div>
+                            </article>
+                        `).join('');
+                    } else {
+                        compGrid.innerHTML = '<div class="card" style="grid-column: 1 / -1; padding: 2.5rem; text-align: center; color: var(--text-secondary);">No completed tutorials yet. Finish reading a tutorial and click "Mark as Complete".</div>';
+                    }
+
+                    // Render Quiz History
+                    const quizTbody = document.getElementById('quiz-history-tbody');
+                    if (quizHistory.length > 0) {
+                        quizTbody.innerHTML = quizHistory.map(q => `
+                            <tr>
+                                <td><strong>${TechnicalTutor.escapeHtml(q.quiz_title)}</strong></td>
+                                <td><span class="badge badge-category">${TechnicalTutor.escapeHtml(q.category_name)}</span></td>
+                                <td>${q.score} / ${q.total_questions}</td>
+                                <td><strong style="color: ${q.percentage >= 70 ? '#059669' : '#DC2626'};">${q.percentage}%</strong></td>
+                                <td style="font-size: 0.85rem; color: var(--text-muted);">${q.completed_at}</td>
+                                <td><a href="/quiz.html?slug=${encodeURIComponent(q.quiz_slug)}" class="btn btn-outline btn-sm">Retake</a></td>
+                            </tr>
+                        `).join('');
+                    } else {
+                        quizTbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">No quiz attempts recorded yet. Take a quiz in the Practice section!</td></tr>';
+                    }
+
+                    // Bind Tab Switching
+                    const tabBmBtn = document.getElementById('tab-btn-bookmarks');
+                    const tabCompBtn = document.getElementById('tab-btn-completed');
+                    const tabQuizBtn = document.getElementById('tab-btn-quizzes');
+
+                    const tabBmCont = document.getElementById('tab-content-bookmarks');
+                    const tabCompCont = document.getElementById('tab-content-completed');
+                    const tabQuizCont = document.getElementById('tab-content-quizzes');
+
+                    const switchTab = (activeBtn, activeCont) => {
+                        [tabBmBtn, tabCompBtn, tabQuizBtn].forEach(b => b.classList.remove('active'));
+                        [tabBmCont, tabCompCont, tabQuizCont].forEach(c => c.style.display = 'none');
+                        activeBtn.classList.add('active');
+                        activeCont.style.display = 'block';
+                    };
+
+                    tabBmBtn.addEventListener('click', () => switchTab(tabBmBtn, tabBmCont));
+                    tabCompBtn.addEventListener('click', () => switchTab(tabCompBtn, tabCompCont));
+                    tabQuizBtn.addEventListener('click', () => switchTab(tabQuizBtn, tabQuizCont));
+                }
+            } catch (err) {
+                console.error('Dashboard load error:', err);
+            }
+        });
+    </script>
+</body>
+</html>

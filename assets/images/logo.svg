@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 52" width="260" height="52" fill="none">
+    <defs>
+        <linearGradient id="tt-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4F46E5" />
+            <stop offset="50%" stop-color="#6366F1" />
+            <stop offset="100%" stop-color="#06B6D4" />
+        </linearGradient>
+        <linearGradient id="tt-text-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#4F46E5" />
+            <stop offset="100%" stop-color="#0284C7" />
+        </linearGradient>
+        <filter id="tt-logo-glow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#4F46E5" flood-opacity="0.3"/>
+        </filter>
+    </defs>
+
+    <!-- Icon Badge -->
+    <g transform="translate(4, 4)">
+        <rect x="0" y="0" width="44" height="44" rx="12" fill="url(#tt-logo-grad)" filter="url(#tt-logo-glow)"/>
+        <rect x="1.5" y="1.5" width="41" height="41" rx="10.5" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"/>
+        <!-- Left Bracket -->
+        <path d="M14 15L7 22L14 29" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Right Bracket -->
+        <path d="M30 15L37 22L30 29" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Mortarboard -->
+        <polygon points="22,12 28,15.5 22,19 16,15.5" fill="#FFFFFF"/>
+        <path d="M18 18.5V22C18 24.2 22 25.5 22 25.5C22 25.5 26 24.2 26 22V18.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28 16V22" stroke="#FDE047" stroke-width="1.25" stroke-linecap="round"/>
+        <circle cx="28" cy="22.5" r="0.8" fill="#FDE047"/>
+        <circle cx="22" cy="31" r="1.75" fill="#38BDF8"/>
+    </g>
+
+    <!-- Brand Typography -->
+    <g transform="translate(60, 33)">
+        <text font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Outfit', sans-serif" font-size="22" font-weight="800" fill="#0F172A" letter-spacing="-0.5">
+            Technical<tspan fill="url(#tt-text-grad)" font-weight="800">Tutor</tspan>
+        </text>
+    </g>
+</svg>

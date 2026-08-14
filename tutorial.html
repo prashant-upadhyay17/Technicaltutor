@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Tutorial Guide — TechnicalTutor</title>
+    <meta name="description" id="meta-desc" content="Comprehensive technology tutorial on TechnicalTutor.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/assets/css/style.css?v=2.0.0">
+    <link rel="stylesheet" href="/assets/css/tutorial.css?v=2.0.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Top Fixed Reading Progress Indicator -->
+    <div class="reading-progress-track" aria-hidden="true">
+        <div class="reading-progress-fill" id="reading-progress-bar"></div>
+    </div>
+
+    <!-- Global Header -->
+    <header class="site-header" role="banner">
+        <div class="container navbar">
+            <a href="/index.html" class="brand-logo" aria-label="TechnicalTutor Home">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+                </div>
+                <span>Technical<span class="text-gradient">Tutor</span></span>
+            </a>
+
+            <nav aria-label="Primary Navigation">
+                <ul class="nav-menu">
+                    <li><a href="/tutorials.html" class="nav-link active">Tutorials</a></li>
+                    <li><a href="/categories.html" class="nav-link">Categories</a></li>
+                    <li><a href="/practice.html" class="nav-link">Practice &amp; Quizzes</a></li>
+                    <li><a href="/tools.html" class="nav-link">Dev Tools</a></li>
+                    <li><a href="/roadmap.html" class="nav-link">Roadmaps</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="btn-search-trigger" aria-label="Open Search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Search</span>
+                    <kbd class="search-kbd">Ctrl K</kbd>
+                </button>
+                <div id="nav-auth-container" style="display: flex; align-items: center; gap: 0.75rem;"></div>
+                <button type="button" class="mobile-toggle" aria-label="Toggle Mobile Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu-drawer">
+        <a href="/tutorials.html" class="mobile-nav-link active">Tutorials</a>
+        <a href="/categories.html" class="mobile-nav-link">Categories</a>
+        <a href="/practice.html" class="mobile-nav-link">Practice &amp; Quizzes</a>
+        <a href="/tools.html" class="mobile-nav-link">Developer Tools</a>
+        <a href="/roadmap.html" class="mobile-nav-link">Learning Roadmaps</a>
+        <a href="/about.html" class="mobile-nav-link">About &amp; Mission</a>
+        <a href="/contact.html" class="mobile-nav-link">Contact Support</a>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="search-modal-backdrop" role="dialog" aria-modal="true">
+        <div class="search-modal-content">
+            <div class="search-input-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="12" y1="16" x2="12" y2="12"></line></svg>
+                <input type="text" id="search-modal-input" placeholder="Search tutorials, categories, developer tools..." autocomplete="off">
+            </div>
+            <div id="search-modal-results" class="search-results-area"></div>
+        </div>
+    </div>
+
+    <!-- Reader Layout -->
+    <div class="container tutorial-reader-layout">
+        <!-- Left Sidebar: Table of Contents -->
+        <aside class="toc-sidebar" aria-label="Table of Contents">
+            <div class="toc-title">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                <span>On This Page</span>
+            </div>
+            <nav id="toc-nav-container">
+                <ul class="toc-nav-list" id="toc-list">
+                    <li style="color: var(--text-muted); font-size: 0.85rem;">Loading outline...</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="tutorial-main-article">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+                <ol class="breadcrumb-list" id="tutorial-breadcrumb">
+                    <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/tutorials.html">Tutorials</a></li>
+                    <li class="breadcrumb-item active" id="breadcrumb-current-item">Loading...</li>
+                </ol>
+            </nav>
+
+            <div id="tutorial-content-wrapper">
+                <div style="text-align: center; padding: 4rem 1rem;">
+                    <div style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Loading tutorial content...</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar: Interactive Actions & Related Content -->
+        <aside class="tutorial-actions-sidebar" aria-label="Tutorial Actions">
+            <div class="action-card">
+                <div class="action-card-title">Learning Actions</div>
+                <button type="button" class="btn-toggle-action btn-bookmark-action" id="btn-bookmark">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                    <span id="bookmark-btn-text">Save Bookmark</span>
+                </button>
+
+                <button type="button" class="btn-toggle-action btn-complete-action" id="btn-complete">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    <span id="complete-btn-text">Mark as Complete</span>
+                </button>
+            </div>
+
+            <div class="action-card" id="related-guides-card" style="display: none;">
+                <div class="action-card-title">Related Guides</div>
+                <ul class="related-tutorials-list" id="related-guides-list"></ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/index.html" class="brand-logo">
+                        <div class="brand-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+                        </div>
+                        <span>Technical<span class="text-gradient">Tutor</span></span>
+                    </a>
+                    <p>An educational technology platform providing code-first tutorials, in-browser tools, and skill assessments for developers.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Learning</h4>
+                    <ul class="footer-links">
+                        <li><a href="/tutorials.html">All Tutorials</a></li>
+                        <li><a href="/categories.html">Curriculum Tracks</a></li>
+                        <li><a href="/practice.html">Practice &amp; Quizzes</a></li>
+                        <li><a href="/roadmap.html">Career Roadmaps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Dev Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="/tool.html?id=json-formatter">JSON Formatter</a></li>
+                        <li><a href="/tool.html?id=base64-converter">Base64 Converter</a></li>
+                        <li><a href="/tools.html">View All 10 Tools &rarr;</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="/about.html">About Mission</a></li>
+                        <li><a href="/contact.html">Contact Us</a></li>
+                        <li><a href="/login.html">Student Login</a></li>
+                        <li><a href="/admin/login.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="/terms.html">Terms of Service</a></li>
+                        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 TechnicalTutor. All rights reserved.</div>
+                <div>Built with HTML5, Vanilla CSS, JavaScript &amp; PHP REST API.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/assets/js/app.js?v=2.0.0"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const slug = urlParams.get('slug');
+
+            if (!slug) {
+                window.location.href = '/tutorials.html';
+                return;
+            }
+
+            let tutorialId = null;
+            let isBookmarked = false;
+            let isCompleted = false;
+
+            try {
+                const res = await fetch(`/api/tutorial.php?slug=${encodeURIComponent(slug)}`);
+                if (!res.ok) {
+                    document.getElementById('tutorial-content-wrapper').innerHTML = `
+                        <div class="card" style="padding: 3rem; text-align: center;">
+                            <h2>Tutorial Not Found</h2>
+                            <p style="color: var(--text-secondary); margin: 1rem 0 2rem 0;">The requested guide could not be located.</p>
+                            <a href="/tutorials.html" class="btn btn-primary">Browse All Tutorials</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const data = await res.json();
+                const tut = data.tutorial;
+                tutorialId = tut.id;
+                isBookmarked = data.is_bookmarked;
+                isCompleted = data.is_completed;
+
+                // Update Document Title & Breadcrumbs
+                document.title = `${tut.title} — TechnicalTutor`;
+                document.getElementById('page-title').textContent = `${tut.title} — TechnicalTutor`;
+                document.getElementById('meta-desc').setAttribute('content', tut.description);
+
+                const breadcrumb = document.getElementById('tutorial-breadcrumb');
+                breadcrumb.innerHTML = `
+                    <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/tutorials.html">Tutorials</a></li>
+                    <li class="breadcrumb-item"><a href="/category.html?slug=${encodeURIComponent(tut.category_slug)}">${TechnicalTutor.escapeHtml(tut.category_name)}</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">${TechnicalTutor.escapeHtml(tut.title)}</li>
+                `;
+
+                // Render Article Content
+                const contentWrapper = document.getElementById('tutorial-content-wrapper');
+                contentWrapper.innerHTML = `
+                    <header class="tutorial-header">
+                        <div class="tutorial-meta-tags">
+                            <span class="badge badge-category">${TechnicalTutor.escapeHtml(tut.category_name)}</span>
+                            <span class="badge ${tut.difficulty === 'Beginner' ? 'badge-beginner' : (tut.difficulty === 'Intermediate' ? 'badge-intermediate' : 'badge-advanced')}">${TechnicalTutor.escapeHtml(tut.difficulty)}</span>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">${tut.reading_time} min read</span>
+                        </div>
+
+                        <h1 class="tutorial-title">${TechnicalTutor.escapeHtml(tut.title)}</h1>
+                        <p class="tutorial-lead-desc">${TechnicalTutor.escapeHtml(tut.description)}</p>
+
+                        <div class="tutorial-author-bar">
+                            <div class="author-info">
+                                <div class="author-avatar">${TechnicalTutor.escapeHtml(tut.author.charAt(0))}</div>
+                                <div>
+                                    <strong style="color: var(--text-primary); display: block;">${TechnicalTutor.escapeHtml(tut.author)}</strong>
+                                    <span style="font-size: 0.8rem; color: var(--text-muted);">${tut.created_at}</span>
+                                </div>
+                            </div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">
+                                <strong>${tut.views}</strong> views
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Article Parsed Body -->
+                    <div class="tutorial-body">
+                        ${tut.html_content}
+                    </div>
+
+                    <!-- Helpfulness Feedback Widget -->
+                    <div class="tutorial-bottom-footer">
+                        <div class="feedback-box">
+                            <div class="feedback-title">Was this tutorial helpful?</div>
+                            <div class="feedback-buttons-group">
+                                <button type="button" class="btn-feedback" id="btn-feedback-yes">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                                    <span>Yes, very helpful</span>
+                                </button>
+                                <button type="button" class="btn-feedback" id="btn-feedback-no">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"></path></svg>
+                                    <span>Needs improvement</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Previous / Next Navigation Cards -->
+                        <div class="tutorial-pagination-cards">
+                            ${data.prev_tutorial ? `
+                                <a href="/tutorial.html?slug=${encodeURIComponent(data.prev_tutorial.slug)}" class="nav-direction-card">
+                                    <span class="direction-label">&larr; Previous Guide</span>
+                                    <span class="direction-title">${TechnicalTutor.escapeHtml(data.prev_tutorial.title)}</span>
+                                </a>
+                            ` : '<div></div>'}
+
+                            ${data.next_tutorial ? `
+                                <a href="/tutorial.html?slug=${encodeURIComponent(data.next_tutorial.slug)}" class="nav-direction-card" style="text-align: right;">
+                                    <span class="direction-label">Next Guide &rarr;</span>
+                                    <span class="direction-title">${TechnicalTutor.escapeHtml(data.next_tutorial.title)}</span>
+                                </a>
+                            ` : '<div></div>'}
+                        </div>
+                    </div>
+                `;
+
+                // Render Table of Contents
+                const tocList = document.getElementById('toc-list');
+                if (data.toc && data.toc.length > 0) {
+                    tocList.innerHTML = data.toc.map(item => `
+                        <li>
+                            <a href="#${item.id}" class="toc-link ${item.level === 3 ? 'toc-indent-3' : ''}">
+                                ${TechnicalTutor.escapeHtml(item.title)}
+                            </a>
+                        </li>
+                    `).join('');
+                } else {
+                    tocList.innerHTML = '<li style="color: var(--text-muted); font-size: 0.85rem;">Overview section only.</li>';
+                }
+
+                // Render Related Guides
+                if (data.related && data.related.length > 0) {
+                    const relCard = document.getElementById('related-guides-card');
+                    const relList = document.getElementById('related-guides-list');
+                    relList.innerHTML = data.related.map(r => `
+                        <li class="related-tut-item">
+                            <a href="/tutorial.html?slug=${encodeURIComponent(r.slug)}">
+                                ${TechnicalTutor.escapeHtml(r.title)}
+                                <small style="display: block; color: var(--text-muted); font-size: 0.75rem;">${r.reading_time} min read</small>
+                            </a>
+                        </li>
+                    `).join('');
+                    relCard.style.display = 'block';
+                }
+
+                // Update Bookmark / Progress Button States
+                updateActionButtons();
+
+                // Bind Copy Code Buttons
+                document.querySelectorAll('.btn-copy-code').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const pre = btn.closest('.code-block-wrapper').querySelector('pre');
+                        if (pre) {
+                            try {
+                                await navigator.clipboard.writeText(pre.textContent);
+                                btn.classList.add('copied');
+                                btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Copied!';
+                                setTimeout(() => {
+                                    btn.classList.remove('copied');
+                                    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg> Copy Code';
+                                }, 2000);
+                            } catch (err) {
+                                TechnicalTutor.showToast('Could not copy code.', 'error');
+                            }
+                        }
+                    });
+                });
+
+                // Bind Bookmark Toggle
+                document.getElementById('btn-bookmark')?.addEventListener('click', async () => {
+                    if (!TechnicalTutor.isLoggedIn) {
+                        window.location.href = `/login.html?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+                        return;
+                    }
+                    try {
+                        const res = await fetch('/api/bookmark.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ tutorial_id: tutorialId, csrf_token: TechnicalTutor.csrfToken })
+                        });
+                        if (res.ok) {
+                            const d = await res.json();
+                            isBookmarked = d.is_bookmarked;
+                            updateActionButtons();
+                            TechnicalTutor.showToast(d.message, 'success');
+                        }
+                    } catch (e) {
+                        TechnicalTutor.showToast('Failed to toggle bookmark.', 'error');
+                    }
+                });
+
+                // Bind Completion Toggle
+                document.getElementById('btn-complete')?.addEventListener('click', async () => {
+                    if (!TechnicalTutor.isLoggedIn) {
+                        window.location.href = `/login.html?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+                        return;
+                    }
+                    try {
+                        const res = await fetch('/api/progress.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ tutorial_id: tutorialId, completed: isCompleted ? 0 : 1, csrf_token: TechnicalTutor.csrfToken })
+                        });
+                        if (res.ok) {
+                            const d = await res.json();
+                            isCompleted = d.completed;
+                            updateActionButtons();
+                            TechnicalTutor.showToast(d.message, 'success');
+                        }
+                    } catch (e) {
+                        TechnicalTutor.showToast('Failed to update progress.', 'error');
+                    }
+                });
+
+                // Bind Feedback Votes
+                const btnYes = document.getElementById('btn-feedback-yes');
+                const btnNo = document.getElementById('btn-feedback-no');
+                const submitFeedback = async (val) => {
+                    try {
+                        const res = await fetch('/api/feedback.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ tutorial_id: tutorialId, is_helpful: val })
+                        });
+                        if (res.ok) {
+                            btnYes.disabled = true;
+                            btnNo.disabled = true;
+                            if (val === 1) btnYes.classList.add('selected');
+                            else btnNo.classList.add('selected');
+                            TechnicalTutor.showToast('Thank you for your feedback!', 'success');
+                        }
+                    } catch (e) {
+                        TechnicalTutor.showToast('Failed to submit feedback.', 'error');
+                    }
+                };
+                btnYes?.addEventListener('click', () => submitFeedback(1));
+                btnNo?.addEventListener('click', () => submitFeedback(0));
+
+                // Reading Progress Bar & ScrollSpy
+                const progressBar = document.getElementById('reading-progress-bar');
+                const headings = document.querySelectorAll('.tutorial-body h2[id], .tutorial-body h3[id]');
+                const tocLinks = document.querySelectorAll('.toc-link');
+
+                window.addEventListener('scroll', () => {
+                    const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+                    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    const scrolled = (winScroll / (height || 1)) * 100;
+                    if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+
+                    // ScrollSpy
+                    let currentId = '';
+                    headings.forEach(h => {
+                        const top = h.getBoundingClientRect().top;
+                        if (top <= 120) currentId = h.getAttribute('id');
+                    });
+
+                    if (currentId) {
+                        tocLinks.forEach(link => {
+                            if (link.getAttribute('href') === `#${currentId}`) link.classList.add('active');
+                            else link.classList.remove('active');
+                        });
+                    }
+                }, { passive: true });
+
+            } catch (err) {
+                console.error('Tutorial fetch error:', err);
+            }
+
+            function updateActionButtons() {
+                const bmBtn = document.getElementById('btn-bookmark');
+                const bmText = document.getElementById('bookmark-btn-text');
+                const compBtn = document.getElementById('btn-complete');
+                const compText = document.getElementById('complete-btn-text');
+
+                if (bmBtn && bmText) {
+                    if (isBookmarked) {
+                        bmBtn.classList.add('active');
+                        bmText.textContent = 'Bookmarked';
+                    } else {
+                        bmBtn.classList.remove('active');
+                        bmText.textContent = 'Save Bookmark';
+                    }
+                }
+
+                if (compBtn && compText) {
+                    if (isCompleted) {
+                        compBtn.classList.add('active');
+                        compText.textContent = 'Completed';
+                    } else {
+                        compBtn.classList.remove('active');
+                        compText.textContent = 'Mark as Complete';
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Technology Tutorials &amp; Guides — TechnicalTutor</title>
+    <meta name="description" content="Browse our complete catalog of practical web development, backend, database, and DevOps tutorials.">
+    <link rel="canonical" href="http://localhost:8000/tutorials.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/assets/css/style.css?v=2.0.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Global Header -->
+    <header class="site-header" role="banner">
+        <div class="container navbar">
+            <a href="/index.html" class="brand-logo" aria-label="TechnicalTutor Home">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+                </div>
+                <span>Technical<span class="text-gradient">Tutor</span></span>
+            </a>
+
+            <nav aria-label="Primary Navigation">
+                <ul class="nav-menu">
+                    <li><a href="/tutorials.html" class="nav-link active">Tutorials</a></li>
+                    <li><a href="/categories.html" class="nav-link">Categories</a></li>
+                    <li><a href="/practice.html" class="nav-link">Practice &amp; Quizzes</a></li>
+                    <li><a href="/tools.html" class="nav-link">Dev Tools</a></li>
+                    <li><a href="/roadmap.html" class="nav-link">Roadmaps</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="btn-search-trigger" aria-label="Open Search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Search</span>
+                    <kbd class="search-kbd">Ctrl K</kbd>
+                </button>
+                <div id="nav-auth-container" style="display: flex; align-items: center; gap: 0.75rem;"></div>
+                <button type="button" class="mobile-toggle" aria-label="Toggle Mobile Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu-drawer">
+        <a href="/tutorials.html" class="mobile-nav-link active">Tutorials</a>
+        <a href="/categories.html" class="mobile-nav-link">Categories</a>
+        <a href="/practice.html" class="mobile-nav-link">Practice &amp; Quizzes</a>
+        <a href="/tools.html" class="mobile-nav-link">Developer Tools</a>
+        <a href="/roadmap.html" class="mobile-nav-link">Learning Roadmaps</a>
+        <a href="/about.html" class="mobile-nav-link">About &amp; Mission</a>
+        <a href="/contact.html" class="mobile-nav-link">Contact Support</a>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="search-modal-backdrop" role="dialog" aria-modal="true">
+        <div class="search-modal-content">
+            <div class="search-input-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="12" y1="16" x2="12" y2="12"></line></svg>
+                <input type="text" id="search-modal-input" placeholder="Search tutorials, categories, developer tools..." autocomplete="off">
+            </div>
+            <div id="search-modal-results" class="search-results-area"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container" style="padding-top: 2.5rem; padding-bottom: 5rem;">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <ol class="breadcrumb-list">
+                <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Tutorials</li>
+            </ol>
+        </nav>
+
+        <!-- Page Header -->
+        <div style="margin-bottom: 2.5rem;">
+            <h1 style="margin-bottom: 0.5rem;">All Tutorials &amp; Practical Guides</h1>
+            <p class="lead">Explore self-contained, standards-compliant technology tutorials with real code snippets.</p>
+        </div>
+
+        <!-- Filter & Search Toolbar Card -->
+        <div class="card" style="padding: 1.5rem; margin-bottom: 3rem;">
+            <form id="tutorial-filter-form" style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 1rem; align-items: end;">
+                <div class="form-group" style="margin: 0;">
+                    <label for="filter-search" class="form-label">Search Guides</label>
+                    <input type="text" id="filter-search" name="search" placeholder="Keyword (e.g. async, flexbox, PDO)..." class="form-control">
+                </div>
+
+                <div class="form-group" style="margin: 0;">
+                    <label for="filter-category" class="form-label">Category</label>
+                    <select id="filter-category" name="category" class="form-control">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin: 0;">
+                    <label for="filter-difficulty" class="form-label">Difficulty</label>
+                    <select id="filter-difficulty" name="difficulty" class="form-control">
+                        <option value="all">All Levels</option>
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin: 0;">
+                    <label for="filter-sort" class="form-label">Sort By</label>
+                    <select id="filter-sort" name="sort" class="form-control">
+                        <option value="newest">Newest First</option>
+                        <option value="popular">Most Viewed</option>
+                        <option value="reading_time">Shortest Read</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Counter & Grid -->
+        <div style="margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+            <span id="results-count-text" style="font-size: 0.95rem; color: var(--text-secondary); font-weight: 500;">Loading tutorials...</span>
+        </div>
+
+        <!-- Tutorials Card Grid -->
+        <div class="grid-3" id="tutorials-grid">
+            <!-- Loaded via API -->
+        </div>
+
+        <!-- Pagination Controls -->
+        <nav class="pagination-nav" id="pagination-container" aria-label="Tutorials Pagination" style="display: none;"></nav>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/index.html" class="brand-logo">
+                        <div class="brand-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+                        </div>
+                        <span>Technical<span class="text-gradient">Tutor</span></span>
+                    </a>
+                    <p>An educational technology platform providing code-first tutorials, in-browser tools, and skill assessments for developers.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Learning</h4>
+                    <ul class="footer-links">
+                        <li><a href="/tutorials.html">All Tutorials</a></li>
+                        <li><a href="/categories.html">Curriculum Tracks</a></li>
+                        <li><a href="/practice.html">Practice &amp; Quizzes</a></li>
+                        <li><a href="/roadmap.html">Career Roadmaps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Dev Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="/tool.html?id=json-formatter">JSON Formatter</a></li>
+                        <li><a href="/tool.html?id=base64-converter">Base64 Converter</a></li>
+                        <li><a href="/tools.html">View All 10 Tools &rarr;</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="/about.html">About Mission</a></li>
+                        <li><a href="/contact.html">Contact Us</a></li>
+                        <li><a href="/login.html">Student Login</a></li>
+                        <li><a href="/admin/login.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="/terms.html">Terms of Service</a></li>
+                        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 TechnicalTutor. All rights reserved.</div>
+                <div>Built with HTML5, Vanilla CSS, JavaScript &amp; PHP REST API.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/assets/js/app.js?v=2.0.0"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const searchInput = document.getElementById('filter-search');
+            const catSelect = document.getElementById('filter-category');
+            const diffSelect = document.getElementById('filter-difficulty');
+            const sortSelect = document.getElementById('filter-sort');
+
+            if (urlParams.has('search')) searchInput.value = urlParams.get('search');
+            if (urlParams.has('difficulty')) diffSelect.value = urlParams.get('difficulty');
+            if (urlParams.has('sort')) sortSelect.value = urlParams.get('sort');
+
+            let currentPage = parseInt(urlParams.get('page') || '1', 10);
+
+            async function fetchTutorials() {
+                const search = searchInput.value.trim();
+                const category = catSelect.value;
+                const difficulty = diffSelect.value;
+                const sort = sortSelect.value;
+
+                const params = new URLSearchParams({
+                    search: search,
+                    category: category,
+                    difficulty: difficulty,
+                    sort: sort,
+                    page: currentPage,
+                    limit: 9
+                });
+
+                try {
+                    const res = await fetch(`/api/tutorials.php?${params.toString()}`);
+                    if (res.ok) {
+                        const data = await res.json();
+
+                        // Populate category dropdown on first run
+                        if (catSelect.options.length <= 1 && data.categories) {
+                            data.categories.forEach(c => {
+                                const opt = document.createElement('option');
+                                opt.value = c.slug;
+                                opt.textContent = c.name;
+                                if (urlParams.get('category') === c.slug) opt.selected = true;
+                                catSelect.appendChild(opt);
+                            });
+                        }
+
+                        // Update count text
+                        document.getElementById('results-count-text').textContent = `Showing ${data.tutorials.length} of ${data.total} tutorials`;
+
+                        // Render Cards Grid
+                        const grid = document.getElementById('tutorials-grid');
+                        if (data.tutorials.length === 0) {
+                            grid.innerHTML = `
+                                <div class="card" style="grid-column: 1 / -1; padding: 3rem; text-align: center;">
+                                    <h3 style="margin-bottom: 0.5rem;">No matching tutorials found</h3>
+                                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Try adjusting your keyword or filter options.</p>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-filters">Reset Filters</button>
+                                </div>
+                            `;
+                            document.getElementById('btn-clear-filters')?.addEventListener('click', () => {
+                                searchInput.value = '';
+                                catSelect.value = 'all';
+                                diffSelect.value = 'all';
+                                sortSelect.value = 'newest';
+                                currentPage = 1;
+                                fetchTutorials();
+                            });
+                        } else {
+                            grid.innerHTML = data.tutorials.map(t => `
+                                <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                                    <div>
+                                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                                            <span class="badge badge-category">${TechnicalTutor.escapeHtml(t.category_name)}</span>
+                                            <span class="badge ${t.difficulty === 'Beginner' ? 'badge-beginner' : (t.difficulty === 'Intermediate' ? 'badge-intermediate' : 'badge-advanced')}">${TechnicalTutor.escapeHtml(t.difficulty)}</span>
+                                        </div>
+                                        <h3 style="font-size: 1.25rem; line-height: 1.35; margin-bottom: 0.65rem;">
+                                            <a href="/tutorial.html?slug=${encodeURIComponent(t.slug)}" style="color: var(--text-primary);">${TechnicalTutor.escapeHtml(t.title)}</a>
+                                        </h3>
+                                        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">${TechnicalTutor.escapeHtml(t.description)}</p>
+                                    </div>
+                                    <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted);">
+                                        <span>${t.reading_time} min read</span>
+                                        <a href="/tutorial.html?slug=${encodeURIComponent(t.slug)}" class="btn btn-outline btn-sm">Read &rarr;</a>
+                                    </div>
+                                </article>
+                            `).join('');
+                        }
+
+                        // Render Pagination
+                        renderPagination(data.total_pages, data.current_page);
+                    }
+                } catch (e) {
+                    console.error('Fetch tutorials error:', e);
+                }
+            }
+
+            function renderPagination(totalPages, activePage) {
+                const container = document.getElementById('pagination-container');
+                if (totalPages <= 1) {
+                    container.style.display = 'none';
+                    return;
+                }
+                container.style.display = 'flex';
+
+                let html = '<ul class="pagination-list">';
+                if (activePage > 1) {
+                    html += `<li class="page-item"><a href="#" class="page-link" data-page="${activePage - 1}">&larr; Prev</a></li>`;
+                }
+
+                for (let p = 1; p <= totalPages; p++) {
+                    html += `<li class="page-item ${p === activePage ? 'active' : ''}"><a href="#" class="page-link" data-page="${p}">${p}</a></li>`;
+                }
+
+                if (activePage < totalPages) {
+                    html += `<li class="page-item"><a href="#" class="page-link" data-page="${activePage + 1}">Next &rarr;</a></li>`;
+                }
+                html += '</ul>';
+                container.innerHTML = html;
+
+                container.querySelectorAll('.page-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        currentPage = parseInt(link.dataset.page, 10);
+                        fetchTutorials();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                });
+            }
+
+            // Bind filter change events
+            searchInput.addEventListener('input', () => { currentPage = 1; fetchTutorials(); });
+            catSelect.addEventListener('change', () => { currentPage = 1; fetchTutorials(); });
+            diffSelect.addEventListener('change', () => { currentPage = 1; fetchTutorials(); });
+            sortSelect.addEventListener('change', () => { currentPage = 1; fetchTutorials(); });
+
+            fetchTutorials();
+        });
+    </script>
+</body>
+</html>

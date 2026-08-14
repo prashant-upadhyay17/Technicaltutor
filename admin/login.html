@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — TechnicalTutor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/assets/css/style.css?v=2.0.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg-base); padding: 1.5rem;">
+    <div class="card" style="width: 100%; max-width: 440px; padding: 2.5rem;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <div class="brand-icon" style="margin: 0 auto 1rem auto; width: 48px; height: 48px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+            </div>
+            <h1 style="font-size: 1.75rem; margin-bottom: 0.25rem;">Admin Portal</h1>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">Authorized editorial and staff access only</p>
+        </div>
+
+        <form id="admin-login-form">
+            <div class="form-group">
+                <label for="adm-email" class="form-label">Administrator Email / Username</label>
+                <input type="text" id="adm-email" class="form-control" placeholder="admin@technicaltutor.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+                <label for="adm-password" class="form-label">Password</label>
+                <input type="password" id="adm-password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" id="btn-admin-submit" style="width: 100%; margin-top: 1rem;">
+                Authenticate &rarr;
+            </button>
+        </form>
+
+        <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle); font-size: 0.82rem; color: var(--text-muted); text-align: center; cursor: pointer;" onclick="document.getElementById('adm-email').value='admin@technicaltutor.com'; document.getElementById('adm-password').value='Admin@12345';">
+            <strong>Admin Credentials:</strong> <code>admin@technicaltutor.com</code> / <code>Admin@12345</code> <span style="display: block; font-size: 0.75rem; color: var(--accent-indigo); margin-top: 4px;">(Click to auto-fill)</span>
+            <div style="margin-top: 0.75rem;"><a href="/index.html" style="color: var(--accent-indigo);">&larr; Return to TechnicalTutor Public Site</a></div>
+        </div>
+    </div>
+
+    <script src="/assets/js/app.js?v=2.0.0"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('admin-login-form');
+            const submitBtn = document.getElementById('btn-admin-submit');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('adm-email').value.trim();
+                const password = document.getElementById('adm-password').value;
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Authenticating...';
+
+                try {
+                    const apiUrl = window.TechnicalTutor && window.TechnicalTutor.apiUrl
+                        ? window.TechnicalTutor.apiUrl('/api/auth.php?action=login')
+                        : '/api/auth.php?action=login';
+
+                    const res = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify({ action: 'login', email, password })
+                    });
+
+                    const data = await res.json();
+                    if (res.ok && data.success) {
+                        if (!data.is_admin) {
+                            TechnicalTutor.showToast('Access denied: You do not have administrator privileges.', 'error');
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = 'Authenticate →';
+                            return;
+                        }
+
+                        TechnicalTutor.showToast('Authenticated! Loading Admin Control Panel...', 'success');
+                        setTimeout(() => {
+                            window.location.href = '/admin/index.html';
+                        }, 500);
+                    } else {
+                        TechnicalTutor.showToast(data.message || 'Authentication failed.', 'error');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Authenticate →';
+                    }
+                } catch (err) {
+                    console.error('Admin Login Error:', err);
+                    TechnicalTutor.showToast('Connection error: Please ensure the PHP backend server is running (http://127.0.0.1:8000).', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Authenticate →';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

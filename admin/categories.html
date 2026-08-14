@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories — TechnicalTutor Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/assets/css/style.css?v=2.0.0">
+    <link rel="stylesheet" href="/assets/css/admin.css?v=2.0.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar" role="navigation">
+            <div class="admin-brand">
+                <a href="/admin/index.html" class="brand-logo" style="text-decoration: none;">
+                    <div class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg></div>
+                    <span>Technical<span class="text-gradient">Tutor</span> <small style="font-size: 0.65rem; background: var(--bg-surface-2); padding: 2px 6px; border-radius: 4px; color: var(--accent-indigo); font-weight: 700;">ADMIN</small></span>
+                </a>
+            </div>
+            <nav class="admin-nav">
+                <div class="admin-nav-section">Management</div>
+                <a href="/admin/index.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg><span>Dashboard</span></a>
+                <a href="/admin/tutorials.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg><span>Tutorials</span></a>
+                <a href="/admin/categories.html" class="active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg><span>Categories</span></a>
+                <a href="/admin/quizzes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg><span>Quizzes</span></a>
+                <a href="/admin/users.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Users</span></a>
+                <a href="/admin/messages.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg><span>Inquiries</span></a>
+                <div class="admin-nav-section" style="margin-top: 1.5rem;">Shortcuts</div>
+                <a href="/index.html" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>View Public Site &rarr;</span></a>
+                <a href="#" id="btn-admin-logout" style="color: #BE123C;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg><span>Sign Out</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div style="font-weight: 700; font-size: 1.1rem; color: var(--text-primary);">Curriculum Tracks &amp; Categories</div>
+            </header>
+
+            <main class="admin-content">
+                <div class="grid-2" style="align-items: start;">
+                    <!-- Category List -->
+                    <div class="card" style="padding: 1.5rem;">
+                        <h2 style="font-size: 1.2rem; margin-bottom: 1.25rem;">Existing Categories</h2>
+                        <div style="overflow-x: auto;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Slug</th>
+                                        <th>Guides</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-categories"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Add Category Form -->
+                    <div class="card" style="padding: 2rem;">
+                        <h2 style="font-size: 1.2rem; margin-bottom: 1.25rem;">+ Create New Category</h2>
+                        <form id="cat-create-form">
+                            <div class="form-group">
+                                <label for="cat-name" class="form-label">Category Name *</label>
+                                <input type="text" id="cat-name" class="form-control" required placeholder="e.g. Cloud &amp; Serverless">
+                            </div>
+                            <div class="form-group">
+                                <label for="cat-slug" class="form-label">URL Slug</label>
+                                <input type="text" id="cat-slug" class="form-control" placeholder="cloud-serverless">
+                            </div>
+                            <div class="grid-2">
+                                <div class="form-group">
+                                    <label for="cat-color" class="form-label">Color Accent</label>
+                                    <input type="color" id="cat-color" value="#4F46E5" style="width: 100%; height: 42px; border: none; cursor: pointer; border-radius: var(--radius-md); background: transparent;">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cat-order" class="form-label">Display Order</label>
+                                    <input type="number" id="cat-order" class="form-control" value="10">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cat-description" class="form-label">Description *</label>
+                                <textarea id="cat-description" class="form-control" rows="3" required placeholder="Concise overview of this curriculum track..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Create Category Track &rarr;</button>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/assets/js/app.js?v=2.0.0"></script>
+    <script src="/assets/js/admin.js?v=2.0.0"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const authed = await AdminApp.checkAuth();
+            if (!authed) return;
+
+            async function loadCategories() {
+                try {
+                    const res = await fetch(AdminApp.apiUrl('/api/admin.php?action=categories'), {
+                        credentials: 'include'
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        const tbody = document.getElementById('tbody-categories');
+                        tbody.innerHTML = data.categories.map(c => `
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <span style="width: 12px; height: 12px; border-radius: 50%; background: ${TechnicalTutor.escapeHtml(c.color_accent)};"></span>
+                                        <strong>${TechnicalTutor.escapeHtml(c.name)}</strong>
+                                    </div>
+                                </td>
+                                <td><code>${TechnicalTutor.escapeHtml(c.slug)}</code></td>
+                                <td>${c.tutorial_count}</td>
+                                <td>
+                                    <button type="button" class="btn btn-secondary btn-sm btn-delete-cat" data-id="${c.id}" style="color: #BE123C;">Delete</button>
+                                </td>
+                            </tr>
+                        `).join('');
+
+                        document.querySelectorAll('.btn-delete-cat').forEach(btn => {
+                            btn.addEventListener('click', async () => {
+                                if (confirm('Delete this category? (Must not contain published tutorials)')) {
+                                    const id = btn.dataset.id;
+                                    const r = await fetch(AdminApp.apiUrl('/api/admin.php'), {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        credentials: 'include',
+                                        body: JSON.stringify({ action: 'delete_category', id })
+                                    });
+                                    const d = await r.json();
+                                    if (r.ok && d.success) {
+                                        TechnicalTutor.showToast(d.message, 'success');
+                                        loadCategories();
+                                    } else {
+                                        TechnicalTutor.showToast(d.message || 'Could not delete category.', 'error');
+                                    }
+                                }
+                            });
+                        });
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+
+            document.getElementById('cat-create-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('cat-name').value.trim();
+                const slug = document.getElementById('cat-slug').value.trim();
+                const color_accent = document.getElementById('cat-color').value;
+                const display_order = document.getElementById('cat-order').value;
+                const description = document.getElementById('cat-description').value.trim();
+
+                try {
+                    const r = await fetch(AdminApp.apiUrl('/api/admin.php'), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify({
+                            action: 'save_category',
+                            name, slug, color_accent, display_order, description
+                        })
+                    });
+                    const d = await r.json();
+                    if (r.ok && d.success) {
+                        TechnicalTutor.showToast('Category created!', 'success');
+                        document.getElementById('cat-create-form').reset();
+                        loadCategories();
+                    } else {
+                        TechnicalTutor.showToast(d.message || 'Failed to create category.', 'error');
+                    }
+                } catch (err) {
+                    TechnicalTutor.showToast('Connection error.', 'error');
+                }
+            });
+
+            loadCategories();
+        });
+    </script>
+</body>
+</html>

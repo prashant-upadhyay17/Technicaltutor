@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="category-page-title">Curriculum Track — TechnicalTutor</title>
+    <meta name="description" id="category-meta-desc" content="Comprehensive curriculum track tutorials.">
+    <link rel="canonical" href="http://localhost:8000/category.html">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="/assets/css/style.css?v=2.0.0">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="site-header" role="banner">
+        <div class="container navbar">
+            <a href="/index.html" class="brand-logo" aria-label="TechnicalTutor Home">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+                </div>
+                <span>Technical<span class="text-gradient">Tutor</span></span>
+            </a>
+
+            <nav aria-label="Primary Navigation">
+                <ul class="nav-menu">
+                    <li><a href="/tutorials.html" class="nav-link">Tutorials</a></li>
+                    <li><a href="/categories.html" class="nav-link active">Categories</a></li>
+                    <li><a href="/practice.html" class="nav-link">Practice &amp; Quizzes</a></li>
+                    <li><a href="/tools.html" class="nav-link">Dev Tools</a></li>
+                    <li><a href="/roadmap.html" class="nav-link">Roadmaps</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="btn-search-trigger" aria-label="Open Search">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <span>Search</span>
+                    <kbd class="search-kbd">Ctrl K</kbd>
+                </button>
+                <div id="nav-auth-container" style="display: flex; align-items: center; gap: 0.75rem;"></div>
+                <button type="button" class="mobile-toggle" aria-label="Toggle Mobile Menu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu-drawer">
+        <a href="/tutorials.html" class="mobile-nav-link">Tutorials</a>
+        <a href="/categories.html" class="mobile-nav-link active">Categories</a>
+        <a href="/practice.html" class="mobile-nav-link">Practice &amp; Quizzes</a>
+        <a href="/tools.html" class="mobile-nav-link">Developer Tools</a>
+        <a href="/roadmap.html" class="mobile-nav-link">Learning Roadmaps</a>
+        <a href="/about.html" class="mobile-nav-link">About &amp; Mission</a>
+        <a href="/contact.html" class="mobile-nav-link">Contact Support</a>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="search-modal-backdrop" role="dialog" aria-modal="true">
+        <div class="search-modal-content">
+            <div class="search-input-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="12" y1="16" x2="12" y2="12"></line></svg>
+                <input type="text" id="search-modal-input" placeholder="Search tutorials, categories, developer tools..." autocomplete="off">
+            </div>
+            <div id="search-modal-results" class="search-results-area"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container" style="padding-top: 2.5rem; padding-bottom: 5rem;">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <ol class="breadcrumb-list" id="category-breadcrumb">
+                <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+                <li class="breadcrumb-item"><a href="/categories.html">Categories</a></li>
+                <li class="breadcrumb-item active" id="breadcrumb-category-name">Loading...</li>
+            </ol>
+        </nav>
+
+        <div style="margin-bottom: 3.5rem;" id="category-header-area">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <span id="category-color-dot" style="width: 16px; height: 16px; border-radius: 50%; display: inline-block; background: var(--accent-indigo);"></span>
+                <span class="badge badge-category">Curriculum Track</span>
+            </div>
+            <h1 style="margin-bottom: 0.75rem;" id="cat-title">Loading Track...</h1>
+            <p class="lead" id="cat-desc"></p>
+        </div>
+
+        <!-- Sequential Curriculum List -->
+        <div style="margin-bottom: 4rem;">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Curriculum Sequence</h2>
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;" id="category-tutorials-list"></div>
+        </div>
+
+        <!-- Category Quiz Assessment Card CTA -->
+        <div id="category-quiz-cta" style="display: none;"></div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/index.html" class="brand-logo">
+                        <div class="brand-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 16L9 24L16 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 16L39 24L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="24,14 30,17.5 24,21 18,17.5" fill="#FFFFFF"/><path d="M20 20.5V24C20 26.2 24 27.5 24 27.5C24 27.5 28 26.2 28 24V20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="33" r="2.5" fill="#38BDF8"/></svg>
+                        </div>
+                        <span>Technical<span class="text-gradient">Tutor</span></span>
+                    </a>
+                    <p>An educational technology platform providing code-first tutorials, in-browser tools, and skill assessments for developers.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Learning</h4>
+                    <ul class="footer-links">
+                        <li><a href="/tutorials.html">All Tutorials</a></li>
+                        <li><a href="/categories.html">Curriculum Tracks</a></li>
+                        <li><a href="/practice.html">Practice &amp; Quizzes</a></li>
+                        <li><a href="/roadmap.html">Career Roadmaps</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Dev Tools</h4>
+                    <ul class="footer-links">
+                        <li><a href="/tool.html?id=json-formatter">JSON Formatter</a></li>
+                        <li><a href="/tool.html?id=base64-converter">Base64 Converter</a></li>
+                        <li><a href="/tools.html">View All 10 Tools &rarr;</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="/about.html">About Mission</a></li>
+                        <li><a href="/contact.html">Contact Us</a></li>
+                        <li><a href="/login.html">Student Login</a></li>
+                        <li><a href="/admin/login.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="/terms.html">Terms of Service</a></li>
+                        <li><a href="/cookie-policy.html">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 TechnicalTutor. All rights reserved.</div>
+                <div>Built with HTML5, Vanilla CSS, JavaScript &amp; PHP REST API.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/assets/js/app.js?v=2.0.0"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const slug = urlParams.get('slug');
+
+            if (!slug) {
+                window.location.href = '/categories.html';
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/category.php?slug=${encodeURIComponent(slug)}`);
+                if (!res.ok) {
+                    document.getElementById('category-header-area').innerHTML = `
+                        <h2>Track Not Found</h2>
+                        <p style="color: var(--text-secondary); margin: 1rem 0 2rem 0;">The requested technology track could not be found.</p>
+                        <a href="/categories.html" class="btn btn-primary">Browse All Tracks</a>
+                    `;
+                    return;
+                }
+
+                const data = await res.json();
+                const cat = data.category;
+                const tutorials = data.tutorials;
+                const quiz = data.quiz;
+
+                // Update Titles & Breadcrumb
+                document.title = `${cat.name} Tutorials &amp; Curriculum — TechnicalTutor`;
+                document.getElementById('cat-title').textContent = `${cat.name} Tutorials`;
+                document.getElementById('cat-desc').textContent = cat.description;
+                document.getElementById('breadcrumb-category-name').textContent = cat.name;
+                document.getElementById('category-color-dot').style.background = cat.color_accent;
+
+                // Render Tutorials List
+                const tutList = document.getElementById('category-tutorials-list');
+                if (tutorials.length > 0) {
+                    tutList.innerHTML = tutorials.map((t, idx) => `
+                        <article class="card" style="padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 1.5rem; flex: 1; min-width: 280px;">
+                                <span style="font-size: 1.5rem; font-weight: 800; font-family: var(--font-heading); color: var(--accent-indigo); width: 32px; text-align: center;">${idx + 1}</span>
+                                <div>
+                                    <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem;">
+                                        <span class="badge ${t.difficulty === 'Beginner' ? 'badge-beginner' : (t.difficulty === 'Intermediate' ? 'badge-intermediate' : 'badge-advanced')}">${TechnicalTutor.escapeHtml(t.difficulty)}</span>
+                                        <span style="font-size: 0.8rem; color: var(--text-muted);">${t.reading_time} min read</span>
+                                    </div>
+                                    <h3 style="font-size: 1.25rem; margin: 0 0 0.35rem 0;">
+                                        <a href="/tutorial.html?slug=${encodeURIComponent(t.slug)}" style="color: var(--text-primary);">${TechnicalTutor.escapeHtml(t.title)}</a>
+                                    </h3>
+                                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0; line-height: 1.5;">${TechnicalTutor.escapeHtml(t.description)}</p>
+                                </div>
+                            </div>
+                            <a href="/tutorial.html?slug=${encodeURIComponent(t.slug)}" class="btn btn-outline btn-sm">Read Guide &rarr;</a>
+                        </article>
+                    `).join('');
+                } else {
+                    tutList.innerHTML = `
+                        <div class="card" style="padding: 2.5rem; text-align: center;">
+                            <p style="color: var(--text-secondary); margin: 0;">No published tutorials available in this track yet.</p>
+                        </div>
+                    `;
+                }
+
+                // Render Quiz CTA if available
+                if (quiz) {
+                    const quizBox = document.getElementById('category-quiz-cta');
+                    quizBox.style.display = 'block';
+                    quizBox.innerHTML = `
+                        <div class="card" style="background: #EEF2FF; border-color: #C7D2FE; padding: 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem;">
+                            <div>
+                                <span class="badge badge-category" style="margin-bottom: 0.75rem;">Skill Assessment</span>
+                                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #1E1B4B;">Ready to test your ${TechnicalTutor.escapeHtml(cat.name)} knowledge?</h3>
+                                <p style="color: #4338CA; font-size: 0.95rem; margin: 0;">Take our interactive assessment containing ${quiz.question_count} questions (${quiz.time_limit_mins} mins).</p>
+                            </div>
+                            <a href="/quiz.html?slug=${encodeURIComponent(quiz.slug)}" class="btn btn-primary btn-lg">Take Assessment Quiz &rarr;</a>
+                        </div>
+                    `;
+                }
+            } catch (e) {
+                console.error('Category load error:', e);
+            }
+        });
+    </script>
+</body>
+</html>
